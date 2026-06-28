@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ setting }} — AI Dungeon Master{% endblock %}
+{% block body %}
+<div class="toplinks">
+  <a href="{{ url_for('new') }}">&larr; New adventure</a>
+</div>
+
+<div class="masthead">
+  <h1 style="font-size: 1.4rem;">{{ setting }}</h1>
+</div>
+
+{% for turn in transcript %}
+  {% if turn.role == "user" %}
+    <div class="turn player">{{ turn.text }}</div>
+  {% else %}
+    <div class="turn dm">{{ turn.text }}</div>
+  {% endif %}
+{% endfor %}
+{% endblock %}
+
+{% block actionbar %}
+<div class="actionbar">
+  <form class="actionbar-inner" action="{{ url_for('play') }}" method="post">
+    <input type="text" name="action" placeholder="What do you do?" autofocus autocomplete="off">
+    <button type="submit">Act</button>
+  </form>
+</div>
+{% endblock %}

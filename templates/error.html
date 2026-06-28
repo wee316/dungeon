@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong{% endblock %}
+{% block body %}
+<div class="masthead">
+  <h1 style="color: var(--ember);">The connection falters</h1>
+</div>
+<div class="error">
+  <p>The Dungeon Master couldn't be reached. The error was:</p>
+  <p style="color:#fff;">{{ message }}</p>
+  <p style="color: var(--dim);">Common causes: the GEMINI_API_KEY environment variable isn't set
+  (restart your terminal/editor after setting it), the key is invalid or revoked,
+  or you've hit the free-tier rate limit (wait a moment and retry).</p>
+</div>
+<a href="{{ url_for('home') }}" class="btn" style="max-width:300px;margin:2rem auto 0;">Back to start</a>
+{% endblock %}

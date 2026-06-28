@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="masthead">
+  <h1>AI Dungeon Master</h1>
+  <p class="sub">Type a world. Step inside. Anything can happen.</p>
+</div>
+
+<div class="scroll">
+  <form action="{{ url_for('start') }}" method="post">
+    <label for="setting">Choose your setting</label>
+    <textarea id="setting" name="setting" rows="2"
+      placeholder="e.g. a haunted Victorian mansion during a thunderstorm"></textarea>
+
+    <div class="suggestions">
+      <span class="chip" data-fill="a derelict spaceship drifting near a dying star">Derelict spaceship</span>
+      <span class="chip" data-fill="a sprawling underground dwarven city">Dwarven city</span>
+      <span class="chip" data-fill="a 1920s noir detective case in a rain-soaked city">Noir detective</span>
+      <span class="chip" data-fill="an enchanted forest where the trees whisper secrets">Enchanted forest</span>
+      <span class="chip" data-fill="a pirate voyage across cursed waters">Pirate voyage</span>
+    </div>
+
+    <button type="submit" class="btn">Begin the adventure</button>
+  </form>
+</div>
+
+<script>
+  // Clicking a suggestion chip fills the textarea.
+  document.querySelectorAll('.chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      document.getElementById('setting').value = chip.dataset.fill;
+    });
+  });
+</script>
+{% endblock %}

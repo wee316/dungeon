@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}AI Dungeon Master{% endblock %}</title>
+<style>
+  :root {
+    --bg: #14110f;
+    --bg2: #1c1815;
+    --panel: #221d19;
+    --ink: #e6ddcf;
+    --dim: #9a8f7d;
+    --gold: #c9a24b;
+    --ember: #c2542f;
+    --rule: #3a322b;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background: radial-gradient(ellipse at top, #1f1a16, var(--bg));
+    color: var(--ink); font-family: var(--serif); line-height: 1.7;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 2rem 1.2rem 8rem; }
+
+  .masthead { text-align: center; margin-bottom: 2rem; }
+  .masthead h1 {
+    font-size: 2.4rem; margin: 0; letter-spacing: 0.04em; color: var(--gold);
+    font-weight: 600; text-shadow: 0 0 20px rgba(201,162,75,0.2);
+  }
+  .masthead .sub { color: var(--dim); font-style: italic; margin-top: 0.3rem; }
+
+  /* ---- landing ---- */
+  .scroll {
+    background: var(--panel); border: 1px solid var(--rule);
+    border-radius: 6px; padding: 2rem; margin-top: 1.5rem;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.3);
+  }
+  label { display: block; color: var(--gold); font-family: var(--mono);
+          font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em;
+          margin-bottom: 0.6rem; }
+  input[type=text], textarea {
+    width: 100%; background: var(--bg2); color: var(--ink);
+    border: 1px solid var(--rule); border-radius: 4px;
+    padding: 0.8rem; font-family: var(--serif); font-size: 1.05rem; resize: vertical;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+
+  .suggestions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; }
+  .chip {
+    background: var(--bg2); border: 1px solid var(--rule); color: var(--dim);
+    padding: 0.4rem 0.8rem; border-radius: 999px; font-size: 0.85rem;
+    cursor: pointer; font-family: var(--serif);
+  }
+  .chip:hover { border-color: var(--gold); color: var(--ink); }
+
+  .btn {
+    display: block; width: 100%; text-align: center; margin-top: 1.5rem;
+    background: linear-gradient(180deg, var(--ember), #9c3f22);
+    color: #fff5ec; border: none; padding: 0.9rem;
+    font-family: var(--mono); font-size: 1rem; letter-spacing: 0.05em;
+    border-radius: 4px; cursor: pointer; text-decoration: none;
+  }
+  .btn:hover { filter: brightness(1.1); }
+
+  /* ---- transcript ---- */
+  .turn { margin-bottom: 1.8rem; }
+  .turn.player {
+    border-left: 3px solid var(--ember); padding-left: 1rem;
+    color: var(--gold); font-style: italic;
+  }
+  .turn.player::before { content: "\203A "; }
+  .turn.dm { white-space: pre-wrap; }
+
+  /* ---- action bar (fixed bottom) ---- */
+  .actionbar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(180deg, transparent, var(--bg) 30%);
+    padding: 1.5rem 1.2rem 1.2rem;
+  }
+  .actionbar-inner { max-width: 760px; margin: 0 auto; display: flex; gap: 0.6rem; }
+  .actionbar input {
+    flex: 1; background: var(--bg2); color: var(--ink);
+    border: 1px solid var(--gold); border-radius: 4px; padding: 0.8rem;
+    font-family: var(--serif); font-size: 1.05rem;
+  }
+  .actionbar button {
+    background: var(--gold); color: #1a1510; border: none; padding: 0 1.4rem;
+    font-family: var(--mono); font-weight: 700; border-radius: 4px; cursor: pointer;
+  }
+  .actionbar button:hover { filter: brightness(1.08); }
+
+  .toplinks { text-align: center; margin-bottom: 1rem; }
+  .toplinks a { color: var(--dim); font-family: var(--mono); font-size: 0.8rem;
+                text-decoration: none; }
+  .toplinks a:hover { color: var(--gold); }
+
+  .error { background: #2a1815; border: 1px solid var(--ember); color: #f0c9bd;
+           padding: 1.2rem; border-radius: 6px; font-family: var(--mono); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    {% block body %}{% endblock %}
+  </div>
+  {% block actionbar %}{% endblock %}
+</body>
+</html>
